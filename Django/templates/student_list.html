@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Students</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:40px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#333;
+    margin-bottom:30px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+th{
+    background:#2563eb;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+tr:hover{
+    background:#f8f9ff;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    color:white;
+    text-decoration:none;
+    padding:12px 22px;
+    border-radius:8px;
+    transition:.3s;
+    font-weight:bold;
+}
+
+.blue{
+    background:#2563eb;
+}
+
+.blue:hover{
+    background:#1d4ed8;
+}
+
+.green{
+    background:#10b981;
+}
+
+.green:hover{
+    background:#059669;
+}
+
+.orange{
+    background:#f59e0b;
+}
+
+.orange:hover{
+    background:#d97706;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎓 Students List</h1>
+
+<table>
+
+<tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Email</th>
+</tr>
+
+{% for student in students %}
+<tr>
+
+    <td>{{ student.name }}</td>
+    <td>{{ student.age }}</td>
+    <td>{{ student.email }}</td>
+
+</tr>
+{% empty %}
+<tr>
+    <td colspan="3">No students found.</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<div class="buttons">
+
+    <a class="btn blue" href="{% url 'add_student' %}">
+        ➕ Add Student (Form)
+    </a>
+
+    <a class="btn green" href="{% url 'add_student_model' %}">
+        📝 Add Student (ModelForm)
+    </a>
+
+    <a class="btn orange" href="{% url 'course_list' %}">
+        📚 Courses CRUD
+    </a>
+
+</div>
+
+</div>
+
+</body>
+</html>

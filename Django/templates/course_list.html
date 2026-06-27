@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses CRUD</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:40px;
+        }
+
+        .container{
+            max-width:900px;
+            margin:auto;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:30px;
+            color:#333;
+        }
+
+        .card{
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 5px 15px rgba(0,0,0,.08);
+            margin-bottom:30px;
+        }
+
+        form p{
+            margin-bottom:15px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            margin-top:5px;
+        }
+
+        button{
+            background:#2563eb;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:8px;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0 5px 15px rgba(0,0,0,.08);
+            border-radius:12px;
+            overflow:hidden;
+        }
+
+        th{
+            background:#2563eb;
+            color:white;
+            padding:15px;
+        }
+
+        td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #eee;
+        }
+
+        tr:hover{
+            background:#f8f9ff;
+        }
+
+        .edit{
+            background:#10b981;
+            color:white;
+            padding:8px 14px;
+            border-radius:6px;
+            text-decoration:none;
+            margin-right:8px;
+        }
+
+        .edit:hover{
+            background:#059669;
+        }
+
+        .delete{
+            background:#ef4444;
+            color:white;
+            padding:8px 14px;
+            border-radius:6px;
+            text-decoration:none;
+        }
+
+        .delete:hover{
+            background:#dc2626;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📚 Course Management</h1>
+
+    <div class="card">
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">
+                Add Course
+            </button>
+
+        </form>
+
+    </div>
+
+    <table>
+
+        <tr>
+            <th>Title</th>
+            <th>Teacher</th>
+            <th>hours</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for course in courses %}
+        <tr>
+
+            <td>{{ course.title }}</td>
+            <td>{{ course.teacher }}</td>
+            <td>{{ course.hours }} hours</td>
+
+            <td>
+
+                <a class="edit" href="{% url 'edit_course' course.id %}">
+                    Edit
+                </a>
+
+                <a class="delete" href="{% url 'delete_course' course.id %}">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
